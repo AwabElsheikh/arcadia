@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a2a26"/>
+      <stop offset="60%" stop-color="#1c5f57"/>
+      <stop offset="100%" stop-color="#180b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <!-- Mountain Ranges in Pixel Style -->
+  <polygon points="50,360 200,160 350,360" fill="#113e38" opacity="0.8"/>
+  <polygon points="250,360 420,120 580,360" fill="#0d2e2a" opacity="0.9"/>
+  <!-- Glowing Moon -->
+  <circle cx="160" cy="110" r="45" fill="#f4ead3" opacity="0.9"/>
+  <circle cx="175" cy="100" r="40" fill="#0a2a26"/>
+  <!-- Mystical Blade -->
+  <g transform="translate(300, 160)">
+    <line x1="0" y1="-80" x2="0" y2="70" stroke="#2ea89a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="-30" y1="20" x2="30" y2="20" stroke="#ffb347" stroke-width="5"/>
+    <circle cx="0" cy="20" r="6" fill="#f4ead3"/>
+    <circle cx="0" cy="85" r="8" fill="#ffb347"/>
+  </g>
+  <!-- Title Badge -->
+  <rect x="170" y="290" width="260" height="40" rx="4" fill="#180b16" stroke="#2ea89a" stroke-width="2"/>
+  <text x="300" y="316" font-family="'Press Start 2P', monospace" font-size="12" fill="#2ea89a" text-anchor="middle">FERROUS VALE</text>
+</svg>

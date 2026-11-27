@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d1416"/>
+      <stop offset="50%" stop-color="#e8433f"/>
+      <stop offset="100%" stop-color="#180b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <!-- Perspective speed lines -->
+  <line x1="0" y1="360" x2="300" y2="180" stroke="#ffb347" stroke-width="2" opacity="0.6"/>
+  <line x1="150" y1="360" x2="300" y2="180" stroke="#ffb347" stroke-width="2" opacity="0.6"/>
+  <line x1="300" y1="360" x2="300" y2="180" stroke="#ffb347" stroke-width="2" opacity="0.6"/>
+  <line x1="450" y1="360" x2="300" y2="180" stroke="#ffb347" stroke-width="2" opacity="0.6"/>
+  <line x1="600" y1="360" x2="300" y2="180" stroke="#ffb347" stroke-width="2" opacity="0.6"/>
+  <!-- Glowing Neon Coils -->
+  <circle cx="300" cy="180" r="85" fill="none" stroke="#ffb347" stroke-width="4" stroke-dasharray="12 6"/>
+  <circle cx="300" cy="180" r="55" fill="none" stroke="#2ea89a" stroke-width="4"/>
+  <circle cx="300" cy="180" r="25" fill="#f4ead3"/>
+  <!-- Runner Silhouette -->
+  <polygon points="280,240 310,210 325,230 300,270" fill="#f4ead3"/>
+  <!-- Title Badge -->
+  <rect x="180" y="290" width="240" height="40" rx="4" fill="#180b16" stroke="#ffb347" stroke-width="2"/>
+  <text x="300" y="316" font-family="'Press Start 2P', monospace" font-size="12" fill="#ffb347" text-anchor="middle">COIL RUNNER</text>
+</svg>

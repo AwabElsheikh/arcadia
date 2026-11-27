@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets and local files (never commit these)
+.env
+.env.*
+*.log
+*.zip
+node_modules/

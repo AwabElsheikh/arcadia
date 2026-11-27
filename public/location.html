@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%23241220%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 text-anchor=%27middle%27 fill=%27%23ffb347%27 font-family=%27monospace%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E">
+    <title>Location — Arcadia</title>
+    <meta name="description"
+        content="Arcadia is based in Sukabumi, Indonesia. Find our studio details and get directions.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --plum: #241220;
+            --plum-deep: #180b16;
+            --cream: #f4ead3;
+            --amber: #ffb347;
+            --cherry: #e8433f;
+            --teal: #2ea89a;
+            --line: rgba(244, 234, 211, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--plum);
+            color: var(--cream);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0px, rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+            z-index: 999;
+            opacity: .35;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .pixel {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* NAV */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(24, 11, 22, 0.9);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav.wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .logo .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--amber);
+            box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.25);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            opacity: .85;
+            transition: opacity .2s, color .2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--amber);
+            transition: width .2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active,
+        .nav-links .dropdown-trigger.active {
+            opacity: 1;
+            color: var(--amber);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after,
+        .nav-links .dropdown-trigger.active::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--cream);
+            padding: 9px 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+            box-shadow: 3px 3px 0 rgba(255, 179, 71, 0.25);
+            transform: translate(-3px, -3px);
+        }
+
+        .back-btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-trigger {
+            cursor: pointer;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--plum-deep);
+            border: 1px solid var(--line);
+            min-width: 160px;
+            z-index: 150;
+            box-shadow: 4px 4px 0 var(--cherry);
+            border-radius: 3px;
+            margin-top: 10px;
+            padding: 6px 0;
+        }
+        .dropdown-content a {
+            color: var(--cream);
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+            text-align: center;
+            transition: background 0.2s, color 0.2s;
+            opacity: .85;
+        }
+        .dropdown-content a::after {
+            display: none;
+        }
+        .dropdown-content a:hover {
+            background: rgba(244, 234, 211, 0.06);
+            color: var(--amber);
+            opacity: 1;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Mobile Drawer & Burger */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .burger span {
+            width: 22px;
+            height: 2px;
+            background: var(--cream);
+        }
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 380px;
+            max-width: 90vw;
+            background: var(--plum-deep);
+            border-left: 1px solid var(--line);
+            z-index: 201;
+            transform: translateX(100%);
+            transition: transform .35s cubic-bezier(.65, 0, .35, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .drawer.show {
+            transform: translateX(0);
+        }
+        #mobileNavDrawer {
+            right: auto;
+            left: 0;
+            transform: translateX(-100%);
+            border-left: none;
+            border-right: 1px solid var(--line);
+            transition: transform .35s cubic-bezier(.16, 1, 0.3, 1);
+        }
+        #mobileNavDrawer.show {
+            transform: translateX(0);
+        }
+        .drawer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 22px;
+            border-bottom: 1px solid var(--line);
+        }
+        .drawer-head h3 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .mobile-link {
+            transition: color .2s, transform .2s;
+        }
+        .mobile-link:hover {
+            color: var(--amber) !important;
+            transform: translateX(4px);
+        }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 4, 9, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease;
+            z-index: 200;
+        }
+        .overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* HERO */
+        .page-hero {
+            padding: 80px 0 60px;
+            background:
+                radial-gradient(500px 280px at 90% 5%, rgba(255, 179, 71, 0.15), transparent 60%),
+                radial-gradient(400px 200px at 5% 90%, rgba(232, 67, 63, 0.12), transparent 60%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .page-hero h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(20px, 3vw, 34px);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .page-hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(244, 234, 211, 0.75);
+            max-width: 520px;
+        }
+
+        /* LAYOUT */
+        .location-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 52px;
+            padding: 70px 0;
+        }
+
+        /* INFO TILES */
+        .info-tile {
+            background: rgba(244, 234, 211, 0.04);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 26px 24px;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+            margin-bottom: 16px;
+        }
+
+        .info-tile:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-tile:hover {
+            border-color: var(--amber);
+            box-shadow: 4px 4px 0 rgba(255, 179, 71, 0.25);
+            transform: translate(-4px, -4px);
+        }
+
+        .tile-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .tile-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: var(--teal);
+            letter-spacing: .08em;
+            margin-bottom: 8px;
+        }
+
+        .tile-value {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--amber);
+            margin-bottom: 6px;
+        }
+
+        .tile-sub {
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(244, 234, 211, 0.6);
+        }
+
+        /* PIXEL MAP */
+        .map-section h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            color: var(--cream);
+        }
+
+        .pixel-map {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            background: #0e0710;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .map-scanlines {
+            position: absolute;
+            inset: 0;
+            background-size: 100% 3px;
+            background-image: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.25) 2px, rgba(0, 0, 0, 0.25) 3px);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .map-grid-lines {
+            position: absolute;
+            inset: 0;
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(46, 168, 154, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(46, 168, 154, 0.06) 1px, transparent 1px);
+        }
+
+        /* island shapes */
+        .island {
+            position: absolute;
+            background: rgba(46, 168, 154, 0.15);
+            border: 1px solid rgba(46, 168, 154, 0.3);
+            border-radius: 40% 60% 55% 45% / 50% 55% 45% 50%;
+        }
+
+        .island-1 {
+            width: 260px;
+            height: 180px;
+            top: 80px;
+            left: 120px;
+        }
+
+        .island-2 {
+            width: 140px;
+            height: 90px;
+            top: 40px;
+            right: 80px;
+            opacity: 0.6;
+        }
+
+        .island-3 {
+            width: 80px;
+            height: 50px;
+            bottom: 60px;
+            left: 60px;
+            opacity: 0.4;
+        }
+
+        /* marker */
+        .map-marker {
+            position: absolute;
+            top: 38%;
+            left: 38%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .marker-dot {
+            width: 14px;
+            height: 14px;
+            background: var(--cherry);
+            border: 2px solid var(--cream);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(232, 67, 63, 0.3), 0 0 20px rgba(232, 67, 63, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 6px rgba(232, 67, 63, 0.3), 0 0 20px rgba(232, 67, 63, 0.35);
+            }
+
+            50% {
+                box-shadow: 0 0 0 12px rgba(232, 67, 63, 0.1), 0 0 30px rgba(232, 67, 63, 0.2);
+            }
+        }
+
+        .marker-label {
+            margin-top: 6px;
+            background: var(--plum-deep);
+            border: 1px solid var(--amber);
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 9px;
+            white-space: nowrap;
+            font-family: 'Press Start 2P', monospace;
+            color: var(--amber);
+        }
+
+        /* corner labels */
+        .map-corner {
+            position: absolute;
+            font-size: 9px;
+            font-family: 'Press Start 2P', monospace;
+            color: rgba(46, 168, 154, 0.4);
+            z-index: 3;
+        }
+
+        .map-corner.tl {
+            top: 10px;
+            left: 12px;
+        }
+
+        .map-corner.tr {
+            top: 10px;
+            right: 12px;
+        }
+
+        .map-corner.bl {
+            bottom: 10px;
+            left: 12px;
+        }
+
+        .map-corner.br {
+            bottom: 10px;
+            right: 12px;
+        }
+
+        .map-coords {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 9px;
+            color: rgba(244, 234, 211, 0.4);
+            font-family: 'Press Start 2P', monospace;
+            z-index: 4;
+        }
+
+        /* open hours */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .hour-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: rgba(244, 234, 211, 0.03);
+            font-size: 13px;
+        }
+
+        .hour-row .day {
+            color: rgba(244, 234, 211, 0.6);
+        }
+
+        .hour-row .time {
+            color: var(--amber);
+            font-weight: 600;
+        }
+
+        .hour-row.closed .time {
+            color: rgba(244, 234, 211, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 40px 0;
+        }
+
+        .foot-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .foot-wrap p {
+            font-size: 12px;
+            color: rgba(244, 234, 211, 0.5);
+        }
+
+        .foot-links {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: rgba(244, 234, 211, 0.6);
+        }
+
+        .foot-links a:hover {
+            color: var(--amber);
+        }
+
+        @media (max-width: 768px) {
+            .location-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="wrap">
+            <div class="logo pixel"><span class="dot"></span>ARCADIA</div>
+            <div class="nav-links">
+                <a href="index.html#store">Store</a>
+                <a href="index.html#deal">Deals</a>
+                <a href="index.html#news">News</a>
+                <div class="dropdown">
+                    <a href="about.html" class="dropdown-trigger active">About Us ▾</a>
+                    <div class="dropdown-content">
+                        <a href="about.html">Our Story</a>
+                        <a href="contact.html">Contact Info</a>
+                        <a href="location.html" class="active">Location Details</a>
+                    </div>
+                </div>
+                <a href="index.html#join">Newsletter</a>
+            </div>
+            <div class="nav-right">
+                <a href="index.html" class="back-btn">◂ Back to Store</a>
+                <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <div class="wrap">
+            <span class="eyebrow">Studio Location</span>
+            <h1 class="pixel">Find us in<br><span style="color:var(--amber)">Sukabumi.</span></h1>
+            <p>Our retro gaming studio is nestled in the highland city of Sukabumi, West Java, Indonesia. We build,
+                test, and ship from right here.</p>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section>
+        <div class="wrap">
+            <div class="location-layout">
+
+                <!-- Left: Info tiles -->
+                <div>
+                    <div class="info-tile">
+                        <div class="tile-icon">📍</div>
+                        <div class="tile-label">Address</div>
+                        <div class="tile-value">Sukabumi</div>
+                        <div class="tile-sub">West Java, Indonesia<br>Jawa Barat, 43100</div>
+                    </div>
+                    <div class="info-tile">
+                        <div class="tile-icon">🕐</div>
+                        <div class="tile-label">Studio Hours</div>
+                        <div class="tile-value">Mon – Fri</div>
+                        <div class="tile-sub">09:00 – 17:00 WIB (UTC +7)<br>Weekends: Closed</div>
+                    </div>
+                    <div class="info-tile">
+                        <div class="tile-icon">✉️</div>
+                        <div class="tile-label">Reach us remotely</div>
+                        <div class="tile-value" style="font-size:13px;">
+                            <a href="mailto:awab.mohammed_si24@nusaputra.ac.id"
+                                style="color:var(--amber); text-decoration:underline;">
+                                awab.mohammed_si24@nusaputra.ac.id
+                            </a>
+                        </div>
+                        <div class="tile-sub">We reply within 24 hours on workdays</div>
+                    </div>
+                    <div class="info-tile">
+                        <div class="tile-icon">📞</div>
+                        <div class="tile-label">Phone</div>
+                        <div class="tile-value">
+                            <a href="tel:+6285215921737" style="color:var(--amber);">+62 852-1592-1737</a>
+                        </div>
+                        <div class="tile-sub">Available during studio hours</div>
+                    </div>
+                </div>
+
+                <!-- Right: Pixel map + hours -->
+                <div class="map-section">
+                    <h2>Studio on the map</h2>
+                    <div class="pixel-map">
+                        <div class="map-grid-lines"></div>
+                        <div class="map-scanlines"></div>
+                        <!-- Islands (stylized Indonesia silhouette) -->
+                        <div class="island island-1"></div>
+                        <div class="island island-2"></div>
+                        <div class="island island-3"></div>
+                        <!-- Marker -->
+                        <div class="map-marker">
+                            <div class="marker-dot"></div>
+                            <div class="marker-label">ARCADIA HQ</div>
+                        </div>
+                        <!-- Corners -->
+                        <div class="map-corner tl">6.92°S</div>
+                        <div class="map-corner tr">107.13°E</div>
+                        <div class="map-corner bl">JAVA</div>
+                        <div class="map-corner br">INDONESIA</div>
+                        <div class="map-coords">SUKABUMI · WEST JAVA</div>
+                    </div>
+
+                    <div class="hours-grid" style="margin-top: 22px;">
+                        <div class="hour-row"><span class="day">Monday</span><span class="time">09:00 – 17:00</span>
+                        </div>
+                        <div class="hour-row"><span class="day">Tuesday</span><span class="time">09:00 – 17:00</span>
+                        </div>
+                        <div class="hour-row"><span class="day">Wednesday</span><span class="time">09:00 – 17:00</span>
+                        </div>
+                        <div class="hour-row"><span class="day">Thursday</span><span class="time">09:00 – 17:00</span>
+                        </div>
+                        <div class="hour-row"><span class="day">Friday</span><span class="time">09:00 – 17:00</span>
+                        </div>
+                        <div class="hour-row closed"><span class="day">Saturday</span><span class="time">Closed</span>
+                        </div>
+                        <div class="hour-row closed"><span class="day">Sunday</span><span class="time">Closed</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap foot-wrap">
+            <p>© 2026 Arcadia — built for indie games worth finishing.</p>
+            <div class="foot-links">
+                <a href="index.html#store">Store</a>
+                <a href="index.html#deal">Deals</a>
+                <a href="index.html#news">News</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="location.html">Location</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay & Mobile Drawer -->
+    <div class="overlay" id="overlay"></div>
+
+    <div class="drawer" id="mobileNavDrawer">
+        <div class="drawer-head">
+            <h3 class="pixel">Menu</h3>
+            <button class="close-btn" id="mobileNavDrawerClose">×</button>
+        </div>
+        <div class="drawer-items" style="display: flex; flex-direction: column; gap: 20px; font-size: 15px; padding: 24px 22px;">
+            <a href="index.html#store" class="pixel mobile-link" style="font-size: 14px; opacity: 0.85; text-decoration: none;">Store</a>
+            <a href="index.html#deal" class="pixel mobile-link" style="font-size: 14px; opacity: 0.85; text-decoration: none;">Deals</a>
+            <a href="index.html#news" class="pixel mobile-link" style="font-size: 14px; opacity: 0.85; text-decoration: none;">News</a>
+            <div style="border-bottom: 1px dashed var(--line); margin: 8px 0;"></div>
+            <span class="eyebrow" style="color: var(--teal); margin-bottom: 2px;">About Us</span>
+            <a href="about.html" class="pixel mobile-link" style="font-size: 12px; opacity: 0.85; padding-left: 10px; text-decoration: none;">Our Story</a>
+            <a href="contact.html" class="pixel mobile-link" style="font-size: 12px; opacity: 0.85; padding-left: 10px; text-decoration: none;">Contact Info</a>
+            <a href="location.html" class="pixel mobile-link" style="font-size: 12px; opacity: 0.85; padding-left: 10px; text-decoration: none; color: var(--amber);">Location Details</a>
+            <div style="border-bottom: 1px dashed var(--line); margin: 8px 0;"></div>
+            <a href="index.html#join" class="pixel mobile-link" style="font-size: 14px; opacity: 0.85; text-decoration: none;">Newsletter</a>
+        </div>
+    </div>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+        const mobileNavDrawerClose = document.getElementById('mobileNavDrawerClose');
+        const overlay = document.getElementById('overlay');
+
+        function openMobileNav() {
+            if (mobileNavDrawer) mobileNavDrawer.classList.add('show');
+            if (overlay) overlay.classList.add('show');
+        }
+
+        function closeMobileNav() {
+            if (mobileNavDrawer) mobileNavDrawer.classList.remove('show');
+            if (overlay) overlay.classList.remove('show');
+        }
+
+        if (burgerBtn) burgerBtn.addEventListener('click', openMobileNav);
+        if (mobileNavDrawerClose) mobileNavDrawerClose.addEventListener('click', closeMobileNav);
+        if (overlay) overlay.addEventListener('click', closeMobileNav);
+
+        document.querySelectorAll('#mobileNavDrawer .mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+    </script>
+</body>
+
+</html>

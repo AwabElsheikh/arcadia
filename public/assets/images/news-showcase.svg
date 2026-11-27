@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180b16"/>
+      <stop offset="50%" stop-color="#3d1416"/>
+      <stop offset="100%" stop-color="#180b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <!-- Trophy / Award Starburst -->
+  <g transform="translate(300, 160)">
+    <polygon points="0,-70 20,-20 70,-20 30,10 45,60 0,30 -45,60 -30,10 -70,-20 -20,-20" fill="#ffb347"/>
+    <circle cx="0" cy="5" r="22" fill="#e8433f"/>
+    <circle cx="0" cy="5" r="12" fill="#f4ead3"/>
+  </g>
+  <!-- News Tag -->
+  <rect x="20" y="20" width="130" height="28" rx="4" fill="#ffb347"/>
+  <text x="85" y="38" font-family="'Courier New', monospace" font-size="11" font-weight="bold" fill="#180b16" text-anchor="middle">AWARDS 2026</text>
+  <!-- Headline bar -->
+  <rect x="30" y="290" width="540" height="45" rx="4" fill="rgba(24,11,22,0.9)" stroke="rgba(244,234,211,0.2)"/>
+  <text x="50" y="318" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="bold" fill="#f4ead3">Arcadia Autumn Indie Festival: Winners &amp; Showcase Revealed</text>
+</svg>

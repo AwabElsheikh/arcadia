@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140713"/>
+      <stop offset="60%" stop-color="#241220"/>
+      <stop offset="100%" stop-color="#190d18"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ea89a"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- Oscilloscope / Circuit PCB traces -->
+  <path d="M 50 150 L 180 150 L 220 190 L 320 190 L 360 140 L 450 140 L 480 170 L 600 170 L 650 120 L 750 120" fill="none" stroke="url(#trace)" stroke-width="3" opacity="0.6"/>
+  <circle cx="220" cy="190" r="5" fill="#2ea89a"/>
+  <circle cx="360" cy="140" r="5" fill="#ffb347"/>
+  <circle cx="480" cy="170" r="5" fill="#e8433f"/>
+  <circle cx="650" cy="120" r="5" fill="#2ea89a"/>
+
+  <!-- Waveform Visualizer Screen -->
+  <rect x="180" y="100" width="440" height="230" rx="10" fill="#180b16" stroke="#2ea89a" stroke-width="2"/>
+  <rect x="200" y="120" width="400" height="190" rx="6" fill="#0d040d"/>
+  
+  <!-- Waveform grid -->
+  <line x1="200" y1="215" x2="600" y2="215" stroke="rgba(46,168,154,0.3)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="400" y1="120" x2="400" y2="310" stroke="rgba(46,168,154,0.3)" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Sine Wave / Latency pulse (1.2ms) -->
+  <path d="M 210 215 Q 260 140, 310 215 T 410 215 T 510 215 T 590 215" fill="none" stroke="#ffb347" stroke-width="3"/>
+  <path d="M 210 215 Q 240 260, 270 215 T 330 215 T 390 215 T 450 215 T 510 215 T 570 215" fill="none" stroke="#e8433f" stroke-width="2" opacity="0.7"/>
+
+  <!-- Latency Meter Badge -->
+  <rect x="220" y="135" width="130" height="32" rx="4" fill="rgba(46,168,154,0.2)" stroke="#2ea89a"/>
+  <text x="285" y="156" font-family="'Courier New', monospace" font-size="13" font-weight="bold" fill="#2ea89a" text-anchor="middle">LATENCY: 1.2ms</text>
+
+  <!-- Gamepad Blueprint silhouette -->
+  <g transform="translate(280, 350)">
+    <rect x="20" y="10" width="200" height="90" rx="30" fill="#180b16" stroke="#f4ead3" stroke-width="2" opacity="0.8"/>
+    <!-- D-Pad -->
+    <rect x="55" y="45" width="30" height="10" fill="#ffb347"/>
+    <rect x="65" y="35" width="10" height="30" fill="#ffb347"/>
+    <!-- Buttons -->
+    <circle cx="170" cy="45" r="7" fill="#e8433f"/>
+    <circle cx="185" cy="55" r="7" fill="#2ea89a"/>
+  </g>
+
+  <text x="400" y="475" font-family="'Space Grotesk', sans-serif" font-size="12" fill="rgba(244,234,211,0.6)" letter-spacing="3" text-anchor="middle">DEV INSIGHTS · INPUT TELEMETRY</text>
+</svg>

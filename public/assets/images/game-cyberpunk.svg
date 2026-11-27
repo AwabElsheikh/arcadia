@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cpbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fee801"/>
+      <stop offset="45%" stop-color="#0a0a14"/>
+      <stop offset="100%" stop-color="#00f0ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="#0c0814"/>
+  <!-- Night City Skyline -->
+  <polygon points="40,360 40,160 90,160 90,120 140,120 140,360" fill="#180e29"/>
+  <polygon points="160,360 160,80 230,80 230,360" fill="#201138"/>
+  <polygon points="250,360 250,140 320,140 320,360" fill="#180e29"/>
+  <polygon points="340,360 340,60 420,60 420,360" fill="#24133f"/>
+  <polygon points="440,360 440,150 510,150 510,360" fill="#1a0f2e"/>
+  <!-- Neon Holo Grid -->
+  <line x1="0" y1="280" x2="600" y2="280" stroke="#00f0ff" stroke-width="2" opacity="0.6"/>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#fee801" stroke-width="2" opacity="0.6"/>
+  <!-- Cyberpunk Katana & Glitch -->
+  <line x1="160" y1="180" x2="440" y2="180" stroke="#fee801" stroke-width="8" stroke-linecap="round"/>
+  <line x1="180" y1="180" x2="420" y2="180" stroke="#ff0055" stroke-width="4"/>
+  <!-- Cyberware Skull / Emblem -->
+  <circle cx="300" cy="180" r="45" fill="#fee801"/>
+  <circle cx="300" cy="180" r="35" fill="#0c0814"/>
+  <rect x="290" y="165" width="20" height="15" fill="#00f0ff"/>
+  <polygon points="280,195 320,195 310,210 290,210" fill="#fee801"/>
+  <!-- Title Badge -->
+  <rect x="110" y="290" width="380" height="42" rx="4" fill="#fee801" stroke="#00f0ff" stroke-width="2"/>
+  <text x="300" y="318" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="900" fill="#0a0a14" letter-spacing="2" text-anchor="middle">CYBERPUNK 2077: PHANTOM LIBERTY</text>
+</svg>

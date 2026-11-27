@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180b16"/>
+      <stop offset="50%" stop-color="#241220"/>
+      <stop offset="100%" stop-color="#140612"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Studio Workshop Bench -->
+  <rect x="80" y="300" width="640" height="150" rx="6" fill="#180b16" stroke="#ffb347" stroke-width="2"/>
+  <!-- Vintage Electronics &amp; Monitors on Desk -->
+  <rect x="140" y="160" width="160" height="140" rx="8" fill="#0d040c" stroke="#2ea89a" stroke-width="2"/>
+  <rect x="155" y="175" width="130" height="105" rx="6" fill="#113630"/>
+  <circle cx="220" cy="225" r="16" fill="#2ea89a"/>
+
+  <rect x="330" y="130" width="190" height="170" rx="8" fill="#0d040c" stroke="#ffb347" stroke-width="3"/>
+  <rect x="345" y="145" width="160" height="130" rx="6" fill="#2d1a0c"/>
+  <text x="425" y="215" font-family="'Press Start 2P', monospace" font-size="12" fill="#ffb347" text-anchor="middle">ARCADIA</text>
+  <text x="425" y="235" font-family="'Space Grotesk', sans-serif" font-size="11" fill="#f4ead3" text-anchor="middle">STUDIO HQ</text>
+
+  <rect x="550" y="180" width="130" height="120" rx="6" fill="#0d040c" stroke="#e8433f" stroke-width="2"/>
+  <rect x="560" y="195" width="110" height="90" rx="4" fill="#361314"/>
+
+  <!-- Coffee mug &amp; notes -->
+  <rect x="230" y="320" width="30" height="35" rx="3" fill="#f4ead3"/>
+  <rect x="500" y="325" width="80" height="50" rx="2" fill="#ffb347" opacity="0.8"/>
+
+  <text x="400" y="475" font-family="'Space Grotesk', sans-serif" font-size="12" fill="rgba(244,234,211,0.6)" letter-spacing="3" text-anchor="middle">ARCADIA HARDWARE ENGINEERING LAB · SUKABUMI</text>
+</svg>

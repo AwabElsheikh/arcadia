@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180b16"/>
+      <stop offset="50%" stop-color="#241220"/>
+      <stop offset="100%" stop-color="#0a2a26"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <!-- Cyber Portal -->
+  <circle cx="300" cy="170" r="95" fill="none" stroke="#2ea89a" stroke-width="4" stroke-dasharray="14 8"/>
+  <circle cx="300" cy="170" r="70" fill="none" stroke="#ffb347" stroke-width="3"/>
+  <circle cx="300" cy="170" r="40" fill="#e8433f" opacity="0.8"/>
+  <!-- Floating Crystals -->
+  <polygon points="300,120 315,165 300,200 285,165" fill="#f4ead3"/>
+  <!-- News Tag -->
+  <rect x="20" y="20" width="130" height="28" rx="4" fill="#2ea89a"/>
+  <text x="85" y="38" font-family="'Courier New', monospace" font-size="11" font-weight="bold" fill="#180b16" text-anchor="middle">MAJOR UPDATE</text>
+  <!-- News Headline -->
+  <rect x="30" y="290" width="540" height="45" rx="4" fill="rgba(24,11,22,0.9)" stroke="rgba(244,234,211,0.2)"/>
+  <text x="50" y="318" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="bold" fill="#f4ead3">Ferrous Vale 2.0: The Underworld Expansion Goes Live</text>
+</svg>

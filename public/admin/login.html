@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#140a12">
+  <title>Admin sign in | Arcadia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%23241220%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 text-anchor=%27middle%27 fill=%27%23ffb347%27 font-family=%27monospace%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <main class="login-card">
+      <div class="brand"><span class="brand-mark"></span><span class="brand-name">ARCADIA</span></div>
+      <h1>Admin sign in</h1>
+      <p class="muted" style="margin:0">Only approved admins can manage the website.</p>
+
+      <form id="form" novalidate autocomplete="on">
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="login-err" id="err" role="alert"></div>
+        <button class="btn btn-primary" id="go" type="submit">Sign in</button>
+      </form>
+
+      <div class="login-note" id="demo-note" hidden>
+        <strong>Demo mode.</strong> No database is connected, so this panel uses fake data stored only in your browser.<br>
+        Email <code>admin@arcadia.local</code><br>Password <code>arcadia123</code>
+      </div>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

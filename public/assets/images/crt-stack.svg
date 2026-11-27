@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#150814"/>
+      <stop offset="50%" stop-color="#241220"/>
+      <stop offset="100%" stop-color="#120610"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#e8433f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- Stack of CRT Monitors -->
+  <!-- Bottom Center Monitor -->
+  <rect x="250" y="240" width="300" height="200" rx="12" fill="#180b16" stroke="rgba(244,234,211,0.2)" stroke-width="2"/>
+  <rect x="275" y="260" width="250" height="150" rx="14" fill="#0d040c" stroke="#ffb347" stroke-width="2"/>
+  <ellipse cx="400" cy="335" rx="110" ry="60" fill="rgba(255,179,71,0.1)"/>
+  <text x="400" y="342" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#ffb347" text-anchor="middle" letter-spacing="4">240p · 60Hz</text>
+
+  <!-- Top Left Monitor -->
+  <rect x="140" y="70" width="240" height="160" rx="10" fill="#180b16" stroke="rgba(244,234,211,0.2)" stroke-width="2"/>
+  <rect x="160" y="85" width="200" height="120" rx="10" fill="#0d040c" stroke="#2ea89a" stroke-width="2"/>
+  <ellipse cx="260" cy="145" rx="85" ry="45" fill="rgba(46,168,154,0.12)"/>
+  <text x="260" y="150" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#2ea89a" text-anchor="middle">RGB PVM</text>
+
+  <!-- Top Right Monitor -->
+  <rect x="420" y="70" width="240" height="160" rx="10" fill="#180b16" stroke="rgba(244,234,211,0.2)" stroke-width="2"/>
+  <rect x="440" y="85" width="200" height="120" rx="10" fill="#0d040c" stroke="#e8433f" stroke-width="2"/>
+  <ellipse cx="540" cy="145" rx="85" ry="45" fill="rgba(232,67,63,0.12)"/>
+  <text x="540" y="150" font-family="'Courier New', monospace" font-size="14" font-weight="bold" fill="#e8433f" text-anchor="middle">15.75 KHz</text>
+
+  <!-- Phosphor Scanline Overlay -->
+  <g stroke="rgba(0,0,0,0.35)" stroke-width="2">
+    <line x1="275" y1="280" x2="525" y2="280"/>
+    <line x1="275" y1="300" x2="525" y2="300"/>
+    <line x1="275" y1="320" x2="525" y2="320"/>
+    <line x1="275" y1="340" x2="525" y2="340"/>
+    <line x1="275" y1="360" x2="525" y2="360"/>
+    <line x1="275" y1="380" x2="525" y2="380"/>
+  </g>
+
+  <text x="400" y="475" font-family="'Space Grotesk', sans-serif" font-size="12" fill="rgba(244,234,211,0.6)" letter-spacing="3" text-anchor="middle">CRT STACK · ANALOG PHOSPHOR CALIBRATION</text>
+</svg>

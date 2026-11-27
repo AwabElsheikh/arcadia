@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arcade Lab devlog from Arcadia: behind-the-scenes on building retro-style games.">
+<meta name="theme-color" content="#241220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%23241220%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 text-anchor=%27middle%27 fill=%27%23ffb347%27 font-family=%27monospace%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E">
+    <title>Arcade Lab — Arcadia Devlogs</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --plum: #241220;
+            --plum-deep: #180b16;
+            --cream: #f4ead3;
+            --amber: #ffb347;
+            --cherry: #e8433f;
+            --teal: #2ea89a;
+            --line: rgba(244, 234, 211, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--plum);
+            color: var(--cream);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 0px, rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+            z-index: 999;
+            opacity: .35;
+        }
+
+        .pixel {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        .wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            flex: 1;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(24, 11, 22, 0.9);
+            padding: 20px 24px;
+        }
+
+        .header-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--cream);
+            padding: 8px 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+            box-shadow: 3px 3px 0 rgba(255, 179, 71, 0.25);
+            transform: translate(-3px, -3px);
+        }
+
+        .back-btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+
+        .article-head {
+            margin: 40px 0 30px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            color: var(--cream);
+        }
+
+        .meta {
+            font-size: 13px;
+            color: rgba(244, 234, 211, 0.5);
+        }
+
+        .banner {
+            width: 100%;
+            height: 320px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            margin-bottom: 40px;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(244, 234, 211, 0.8);
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: var(--amber);
+            margin: 40px 0 16px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 30px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(244, 234, 211, 0.4);
+            background: var(--plum-deep);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-wrap">
+            <div class="logo pixel" style="font-size: 14px; letter-spacing: 0.02em; color: var(--cream);"><span
+                    style="display:inline-block; width:8px; height:8px; background:var(--amber); margin-right:8px; box-shadow:0 0 0 3px rgba(255,179,71,0.25);"></span>ARCADE
+                LAB</div>
+            <a href="index.html" class="back-btn">◂ Return to Store</a>
+        </div>
+    </header>
+    <div class="wrap">
+        <div class="article-head">
+            <span class="eyebrow">Behind the Pixels</span>
+            <h1>Arcade Lab Calibration Suite</h1>
+            <div class="meta">By Dev Team · July 2026 · 4 min read</div>
+        </div>
+        <div class="banner">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=640&auto=format&fit=crop"
+                alt="Arcade Cabinet Detail" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/images/arcade-lab.svg';">
+        </div>
+        <main>
+            <p>Inside the Arcadia Studio, building games is only half of the journey. Ensuring that these retro
+                platforms render pixels exactly as they did on old hardware cabinets is the other half. The Arcade Lab
+                was born from this obsession: a physical sanctuary filled with vintage logic boards, CRT monitors, and
+                oscilloscope rigs.</p>
+
+            <h2>Reverence for Phosphor Glow</h2>
+            <p>Modern LCD screens lack the physical light propagation qualities of vintage vacuum tube CRT displays.
+                When compiling retro shaders, we focus heavily on phosphor color bleeding, horizontal beam sweep timing,
+                and bloom factors. Our custom calibration suite acts as a testing bed, normalizing color profiles across
+                various graphics layers without burning GPU cycles.</p>
+
+            <h2>Precision at 15KHz</h2>
+            <p>By targeting standard definition horizontal scan frequencies (typically 15.75 KHz), we recreate that
+                signature retro raster spacing. Our rendering engine simulates separate red, green, and blue cathode
+                beams, guaranteeing that players experience arcade games exactly as developers intended: loud,
+                scanline-shadowed, and bathed in vibrant amber phosphors.</p>
+        </main>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line);">
+            <a href="index.html#gallery" class="back-btn">◂ Devlogs Home</a>
+            <a href="dev-insights.html" class="back-btn">Next: Dev Insights ▸</a>
+        </div>
+    </div>
+    <footer>
+        © 2026 Arcadia Devlogs. Built for retro gaming enthusiasts.
+    </footer>
+</body>
+
+</html>

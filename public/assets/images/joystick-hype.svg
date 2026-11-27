@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140612"/>
+      <stop offset="50%" stop-color="#241220"/>
+      <stop offset="100%" stop-color="#190d18"/>
+    </linearGradient>
+    <radialGradient id="ballglow" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff7b72"/>
+      <stop offset="40%" stop-color="#e8433f"/>
+      <stop offset="100%" stop-color="#7a1412"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- Arcade Controller Deck -->
+  <polygon points="120,240 680,240 730,420 70,420" fill="#180b16" stroke="#ffb347" stroke-width="3"/>
+
+  <!-- Joystick Assembly -->
+  <!-- Washer Dust Washer -->
+  <ellipse cx="260" cy="330" rx="60" ry="25" fill="#0d040c" stroke="rgba(244,234,211,0.2)" stroke-width="2"/>
+  <!-- Shaft -->
+  <line x1="260" y1="330" x2="260" y2="170" stroke="#f4ead3" stroke-width="14" stroke-linecap="round"/>
+  <!-- Balltop -->
+  <circle cx="260" cy="155" r="42" fill="url(#ballglow)" stroke="#ffb347" stroke-width="2"/>
+  <!-- Balltop Highlight -->
+  <circle cx="245" cy="140" r="10" fill="rgba(255,255,255,0.6)"/>
+
+  <!-- Pushbuttons (Sanwa Style 6-button layout) -->
+  <g transform="translate(420, 260)">
+    <!-- Top Row -->
+    <ellipse cx="60" cy="40" rx="22" ry="16" fill="#e8433f" stroke="#ffb347" stroke-width="2"/>
+    <ellipse cx="120" cy="35" rx="22" ry="16" fill="#ffb347" stroke="#f4ead3" stroke-width="2"/>
+    <ellipse cx="180" cy="45" rx="22" ry="16" fill="#2ea89a" stroke="#f4ead3" stroke-width="2"/>
+    <!-- Bottom Row -->
+    <ellipse cx="50" cy="85" rx="22" ry="16" fill="#e8433f" stroke="#ffb347" stroke-width="2"/>
+    <ellipse cx="110" cy="80" rx="22" ry="16" fill="#ffb347" stroke="#f4ead3" stroke-width="2"/>
+    <ellipse cx="170" cy="90" rx="22" ry="16" fill="#2ea89a" stroke="#f4ead3" stroke-width="2"/>
+  </g>
+
+  <!-- Speed Lines / Hype Action Burst -->
+  <line x1="260" y1="110" x2="260" y2="60" stroke="#ffb347" stroke-width="3" stroke-dasharray="8 4"/>
+  <line x1="220" y1="120" x2="180" y2="80" stroke="#ffb347" stroke-width="3" stroke-dasharray="8 4"/>
+  <line x1="300" y1="120" x2="340" y2="80" stroke="#ffb347" stroke-width="3" stroke-dasharray="8 4"/>
+
+  <text x="400" y="465" font-family="'Space Grotesk', sans-serif" font-size="12" fill="rgba(244,234,211,0.6)" letter-spacing="3" text-anchor="middle">JOYSTICK HYPE · MICROSWITCH PRECISION</text>
+</svg>

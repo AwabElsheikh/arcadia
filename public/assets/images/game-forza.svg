@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fzbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4500"/>
+      <stop offset="45%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#180b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#fzbg)"/>
+  <!-- Mexican Desert Canyon Silhouette -->
+  <polygon points="0,360 80,220 180,260 280,180 420,240 600,160 600,360" fill="#241220"/>
+  <!-- Horizon Sunset Ring -->
+  <circle cx="300" cy="180" r="95" fill="none" stroke="#f4ead3" stroke-width="4" stroke-dasharray="16 8"/>
+  <circle cx="300" cy="180" r="60" fill="#ff4500" opacity="0.8"/>
+  <!-- Supercar Vector Profile -->
+  <polygon points="200,280 260,250 360,250 420,280 390,300 230,300" fill="#f4ead3"/>
+  <circle cx="240" cy="295" r="14" fill="#180b16"/>
+  <circle cx="380" cy="295" r="14" fill="#180b16"/>
+  <!-- Speed Dust Trails -->
+  <line x1="80" y1="285" x2="200" y2="285" stroke="#f4ead3" stroke-width="3" stroke-dasharray="8 6"/>
+  <line x1="120" y1="295" x2="210" y2="295" stroke="#ffb347" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Title Badge -->
+  <rect x="110" y="25" width="380" height="42" rx="4" fill="#180b16" stroke="#ff4500" stroke-width="2"/>
+  <text x="300" y="52" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="900" fill="#f4ead3" letter-spacing="2" text-anchor="middle">FORZA HORIZON 5: APEX RALLY</text>
+</svg>

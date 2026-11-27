@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="blbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182a4d"/>
+      <stop offset="50%" stop-color="#3d1420"/>
+      <stop offset="100%" stop-color="#140812"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#blbg)"/>
+  <!-- CRT Swirl Background Simulation -->
+  <circle cx="300" cy="150" r="130" fill="none" stroke="#e8433f" stroke-width="3" stroke-dasharray="16 10" opacity="0.6"/>
+  <circle cx="300" cy="150" r="90" fill="none" stroke="#2ea89a" stroke-width="3" stroke-dasharray="12 8" opacity="0.6"/>
+  <!-- Playing Card / The Jimbo Joker -->
+  <g transform="translate(300, 150) rotate(-6)">
+    <rect x="-65" y="-95" width="130" height="190" rx="8" fill="#f4ead3" stroke="#e8433f" stroke-width="4"/>
+    <!-- Card Frame -->
+    <rect x="-55" y="-85" width="110" height="170" rx="4" fill="none" stroke="#180b16" stroke-width="2"/>
+    <!-- Joker Face -->
+    <circle cx="0" cy="-20" r="28" fill="#ffb347"/>
+    <!-- Joker Hat -->
+    <polygon points="-35,-25 0,-65 35,-25" fill="#e8433f"/>
+    <circle cx="-35" cy="-25" r="5" fill="#f4ead3"/>
+    <circle cx="35" cy="-25" r="5" fill="#f4ead3"/>
+    <!-- Smile & Eyes -->
+    <circle cx="-10" cy="-24" r="3" fill="#180b16"/>
+    <circle cx="10" cy="-24" r="3" fill="#180b16"/>
+    <path d="M -15 -10 Q 0 5, 15 -10" fill="none" stroke="#e8433f" stroke-width="3"/>
+    <!-- MULT +4 Chip Badge -->
+    <rect x="-45" y="25" width="90" height="28" rx="4" fill="#e8433f"/>
+    <text x="0" y="44" font-family="'Space Grotesk', monospace" font-size="12" font-weight="900" fill="#f4ead3" text-anchor="middle">+4 MULT</text>
+  </g>
+  <!-- Title Badge -->
+  <rect x="140" y="295" width="320" height="42" rx="4" fill="#180b16" stroke="#ffb347" stroke-width="2"/>
+  <text x="300" y="322" font-family="'Press Start 2P', monospace" font-size="12" fill="#ffb347" letter-spacing="2" text-anchor="middle">BALATRO: SPECIAL ED.</text>
+</svg>

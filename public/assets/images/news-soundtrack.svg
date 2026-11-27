@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180b16"/>
+      <stop offset="50%" stop-color="#3d142b"/>
+      <stop offset="100%" stop-color="#180b16"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <!-- Vinyl Record -->
+  <circle cx="300" cy="165" r="95" fill="#0d040d" stroke="#f4ead3" stroke-width="1.5"/>
+  <circle cx="300" cy="165" r="75" fill="none" stroke="#241220" stroke-width="2"/>
+  <circle cx="300" cy="165" r="55" fill="none" stroke="#241220" stroke-width="2"/>
+  <!-- Vinyl Center Label -->
+  <circle cx="300" cy="165" r="35" fill="#ffb347"/>
+  <circle cx="300" cy="165" r="8" fill="#180b16"/>
+  <!-- Musical Waveform -->
+  <path d="M 120 230 Q 150 180, 180 230 T 240 230" fill="none" stroke="#e8433f" stroke-width="3"/>
+  <path d="M 360 230 Q 390 180, 420 230 T 480 230" fill="none" stroke="#2ea89a" stroke-width="3"/>
+  <!-- Tag -->
+  <rect x="20" y="20" width="150" height="28" rx="4" fill="#e8433f"/>
+  <text x="95" y="38" font-family="'Courier New', monospace" font-size="11" font-weight="bold" fill="#f4ead3" text-anchor="middle">CHIPTUNE VINYL</text>
+  <!-- Headline bar -->
+  <rect x="30" y="290" width="540" height="45" rx="4" fill="rgba(24,11,22,0.9)" stroke="rgba(244,234,211,0.2)"/>
+  <text x="50" y="318" font-family="'Space Grotesk', sans-serif" font-size="14" font-weight="bold" fill="#f4ead3">Arcadia Chiptune Vol. 1: Limited Edition Vinyl Pressing Live</text>
+</svg>
