@@ -9,8 +9,8 @@
    own browser, nothing is sent anywhere).
    ========================================================================== */
 window.ADMIN_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://pdrswbunmjcieqdpxdje.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_cDQ_yTxG2tE_KetYoLLWlg_owBx51BA',
   LOW_STOCK_THRESHOLD: 5,     // products at or below this stock show a warning
   PAGE_SIZE: 10,              // default rows per page
   IDLE_LOGOUT_MINUTES: 30     // auto sign-out after this much inactivity
