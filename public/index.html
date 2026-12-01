@@ -1701,6 +1701,17 @@
       box-shadow: 2px 2px 0 var(--cherry);
     }
 
+    .weekly-pill {
+      background: var(--teal);
+      color: var(--plum-deep);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+      box-shadow: 2px 2px 0 var(--amber);
+    }
+
     .daily-date {
       font-size: 13px;
       font-weight: 600;
@@ -2567,15 +2578,18 @@
   <!-- ARCADIA LIVE NEWS & DISPATCHES SECTION -->
   <section class="section" id="news">
     <div class="wrap">
-      <!-- 24-Hour Daily Cycle Bar -->
+      <!-- 24-Hour Daily & Weekly Cycle Bar -->
       <div class="daily-cycle-banner">
         <div class="daily-cycle-left">
           <span class="daily-pill pixel">⭐ 24H DAILY DROP</span>
           <span class="daily-date" id="dailyCycleDate">Today</span>
+          <span class="weekly-pill pixel" id="weeklyCycleLabel">📅 WEEKLY SPOTLIGHT</span>
         </div>
         <div class="daily-cycle-right">
-          <span class="daily-cycle-label">Next daily news drop in:</span>
+          <span class="daily-cycle-label">Daily:</span>
           <span class="daily-countdown pixel" id="dailyCountdown">00h 00m 00s</span>
+          <span class="daily-cycle-label">Weekly:</span>
+          <span class="daily-countdown pixel" id="weeklyCountdown">0d 00h</span>
         </div>
       </div>
 
@@ -3991,12 +4005,20 @@
       }
     ];
 
-    // ---------- 24-HOUR DAILY DISPATCH POOL & ROTATOR ----------
+    // ---------- 24-HOUR DAILY & WEEKLY CATEGORY ROTATOR ----------
+    const NEWS_CATEGORY_LABELS = {
+      hardware: 'Tech & Hardware',
+      update: 'Game Updates & Big Titles',
+      release: 'Esports & Tournaments',
+      community: 'Industry & Studios'
+    };
+
+    // Rotates every 24h at midnight across all 4 categories (hardware -> update -> release -> community)
     const dailyDispatchesPool = [
       {
         title: "Nintendo President Furukawa Confirms Switch Successor Announcement",
         category: "hardware",
-        badge: "⭐ TODAY'S 24H DROP",
+        badge: "⭐ 24H DROP · HARDWARE",
         sourceName: "Nintendo Corporate Official",
         sourceUrl: "https://x.com/NintendoCoLtd/status/1787736518762881197",
         img: "assets/images/realnews-switch2.jpg",
@@ -4012,7 +4034,7 @@
       {
         title: "Capcom Launches Street Fighter 6 Year 2: Terry Bogard and Major Battle Balance",
         category: "update",
-        badge: "⭐ TODAY'S 24H DROP",
+        badge: "⭐ 24H DROP · GAME UPDATE",
         sourceName: "Capcom Street Fighter",
         sourceUrl: "https://www.streetfighter.com/6/",
         img: "assets/images/realnews-sf6terry.jpg",
@@ -4026,9 +4048,57 @@
         reactions: { hype: 1950, fire: 1420, gg: 2310, pixel: 940 }
       },
       {
+        title: "Arcadia Pro Circuit: Leverless Optical Fightsticks Take Over Fighting Game Top 8s",
+        category: "release",
+        badge: "⭐ 24H DROP · ESPORTS",
+        sourceName: "Arcadia Esports Desk",
+        sourceUrl: "https://www.evo.gg/",
+        img: "assets/images/item-controller-kitsune.jpg",
+        fallback: "assets/images/news-t1-worlds.svg",
+        author: "Arcadia Competitive Desk",
+        snippet: "All-button optical fightsticks have rapidly become standard gear across Street Fighter 6 and Tekken 8 major brackets, cutting directional input travel time to sub-millisecond levels.",
+        content: `
+          <p>Across recent international fighting game majors, leverless all-button arcade controllers accounted for a record share of Top 8 finalist setups.</p>
+          <p>Players point to cleaner quarter-circle and instant dash inputs powered by low-profile optical switches and tournament-lock firmware switches.</p>
+        `,
+        reactions: { hype: 2140, fire: 1610, gg: 2490, pixel: 880 }
+      },
+      {
+        title: "Bandai Namco & FromSoftware Surpass 5 Million Units for Shadow of the Erdtree",
+        category: "community",
+        badge: "⭐ 24H DROP · INDUSTRY",
+        sourceName: "Bandai Namco Entertainment",
+        sourceUrl: "https://www.bandainamcoent.com/games/elden-ring",
+        img: "assets/images/realnews-eldenring.jpg",
+        fallback: "assets/images/game-elden-ring.svg",
+        author: "FromSoftware & Bandai Namco Press Desk",
+        snippet: "FromSoftware and Bandai Namco officially announce that Shadow of the Erdtree surpassed 5 million units sold worldwide within its first three days of release.",
+        content: `
+          <p>Elden Ring: Shadow of the Erdtree reached a historic industry milestone, selling over five million copies across all platforms in just 72 hours and earning a 95/100 Metacritic score.</p>
+          <p>The expansion's launch reinforced player appetite for substantial, self-contained single-player expansions built by focused studio teams.</p>
+        `,
+        reactions: { hype: 3410, fire: 2890, gg: 4120, pixel: 1540 }
+      },
+      {
+        title: "GeForce RTX 50-Series Rig Benchmarks: 4K Path Tracing & 32GB GDDR7 Bandwidth",
+        category: "hardware",
+        badge: "⭐ 24H DROP · HARDWARE",
+        sourceName: "NVIDIA GeForce News",
+        sourceUrl: "https://www.nvidia.com/en-us/geforce/news/",
+        img: "assets/images/realnews-rtx5090.jpg",
+        fallback: "assets/images/news-rtx5090.svg",
+        author: "Arcadia Hardware Lab",
+        snippet: "Flagship desktop rigs built around Blackwell architecture and GDDR7 memory push native 4K path-traced workloads past 240 FPS when paired with multi-frame generation.",
+        content: `
+          <p>Next-generation desktop GPUs pairing GDDR7 memory bandwidth with neural rendering pipelines are setting new latency and frame-pacing standards for high-refresh 4K monitors.</p>
+          <p>In Arcadia Lab tests, pairing high-airflow chassis cooling with PCIe 5.0 power delivery kept boost clocks steady under sustained ray-traced loads.</p>
+        `,
+        reactions: { hype: 2290, fire: 1870, gg: 1940, pixel: 1120 }
+      },
+      {
         title: "Blizzard Releases Diablo IV: Vessel of Hatred Expansion and Spiritborn Class",
         category: "update",
-        badge: "⭐ TODAY'S 24H DROP",
+        badge: "⭐ 24H DROP · GAME UPDATE",
         sourceName: "Blizzard News",
         sourceUrl: "https://diablo4.blizzard.com/",
         img: "assets/images/realnews-diablo4.jpg",
@@ -4042,53 +4112,164 @@
         reactions: { hype: 2150, fire: 1680, gg: 2450, pixel: 1040 }
       },
       {
-        title: "Bandai Namco Announces 5 Million Copies Sold for Elden Ring: Shadow of the Erdtree",
+        title: "Valorant & CS2 International LAN Viewership Peaks During Playoff Finals",
         category: "release",
-        badge: "⭐ TODAY'S 24H DROP",
-        sourceName: "Bandai Namco Entertainment",
-        sourceUrl: "https://www.bandainamcoent.com/games/elden-ring",
-        img: "assets/images/realnews-eldenring.jpg",
-        fallback: "assets/images/game-elden-ring.svg",
-        author: "FromSoftware & Bandai Namco Press Desk",
-        snippet: "FromSoftware and Bandai Namco officially announce that Shadow of the Erdtree has surpassed 5 million units sold worldwide within its first three days of release.",
+        badge: "⭐ 24H DROP · ESPORTS",
+        sourceName: "Arcadia Esports Desk",
+        sourceUrl: "https://valorantesports.com/",
+        img: "assets/images/item-skin-valorant.jpg",
+        fallback: "assets/images/news-t1-worlds.svg",
+        author: "Arcadia Esports Desk",
+        snippet: "Tactical FPS championships continue to draw record arena crowds and co-streaming numbers across Seoul, Tokyo, and European LAN stages.",
         content: `
-          <p>Elden Ring: Shadow of the Erdtree has reached a historic sales milestone, selling over five million copies across all platforms in just 72 hours. The expansion holds a 95/100 Metacritic score, making it the highest-rated expansion in gaming history.</p>
+          <p>Competitive tactical shooters dominated global esports viewership across international LAN playoffs, boosted by regional watch parties and custom in-game championship bundles.</p>
+          <p>Team-branded skins and tournament prize-pool sharing continue to fund roster stability across tier-one leagues.</p>
         `,
-        reactions: { hype: 3410, fire: 2890, gg: 4120, pixel: 1540 }
+        reactions: { hype: 2630, fire: 2210, gg: 3050, pixel: 970 }
+      },
+      {
+        title: "Indie & Hardware Studios Spotlight: Why Small Teams Are Winning Player Loyalty",
+        category: "community",
+        badge: "⭐ 24H DROP · INDUSTRY",
+        sourceName: "Arcadia Editorial",
+        sourceUrl: "https://arcadia-awab.pages.dev/about.html",
+        img: "assets/images/about-studio.svg",
+        fallback: "assets/images/news-showcase.svg",
+        author: "Arcadia Studio Desk",
+        snippet: "From Sukabumi peripheral modders to compact five-person game studios, tight iteration cycles and DRM-free releases are outperforming bloated live-service budgets.",
+        content: `
+          <p>Independent game developers and boutique peripheral workshops are proving that focused scope and transparent community roadmaps build lasting player trust.</p>
+          <p>With direct digital distribution and open-source firmware tooling, smaller studios can ship polished releases without publisher lock-in.</p>
+        `,
+        reactions: { hype: 1740, fire: 1320, gg: 2190, pixel: 1410 }
       }
     ];
 
+    // Rotates every Monday at 00:00 across all 4 categories (community -> hardware -> update -> release)
+    const weeklyDispatchesPool = [
+      {
+        title: "Weekly Industry Brief: Independent & AA Studios Lead 2026 Most-Played Charts",
+        category: "community",
+        badge: "📅 WEEKLY · INDUSTRY",
+        sourceName: "Arcadia Weekly Desk",
+        sourceUrl: "https://store.steampowered.com/charts/",
+        img: "assets/images/news-showcase.svg",
+        fallback: "assets/images/about-studio.svg",
+        author: "Arcadia Weekly Editorial",
+        snippet: "Our weekly industry roundup looks at how mid-sized studios and indie hits captured the top concurrent player charts without live-service bloat.",
+        content: `
+          <p>Each week Arcadia tracks the biggest shifts across studios, publishers, and independent releases. This week's charts highlight strong retention from compact, replayable titles.</p>
+          <p>Players continue rewarding studios that prioritize clean launches, offline modes, and honest post-launch support.</p>
+        `,
+        reactions: { hype: 1420, fire: 980, gg: 1850, pixel: 1100 }
+      },
+      {
+        title: "Weekly Hardware Deep Dive: Hall-Effect Keyboards & 8,000Hz Mice in Pro Play",
+        category: "hardware",
+        badge: "📅 WEEKLY · HARDWARE",
+        sourceName: "Arcadia Hardware Lab",
+        sourceUrl: "https://arcadia-awab.pages.dev/arcade-lab.html",
+        img: "assets/images/item-keyboard-wooting.jpg",
+        fallback: "assets/images/news-workshop.svg",
+        author: "Arcadia Hardware Lab",
+        snippet: "How rapid-trigger magnetic switches and 60-gram 8,000Hz wireless sensors reshaped competitive FPS counter-strafing and micro-adjustments this week.",
+        content: `
+          <p>In this week's hardware spotlight, we tested Hall-effect analog actuation curves alongside 8K wireless polling sensors in high-tickrate tactical shooters.</p>
+          <p>The biggest gain isn't raw peak speed—it's consistent actuation reset during rapid counter-strafing duels.</p>
+        `,
+        reactions: { hype: 1890, fire: 1540, gg: 2040, pixel: 920 }
+      },
+      {
+        title: "Weekly Patch Roundup: Major Expansions & Balance Updates Across Top Titles",
+        category: "update",
+        badge: "📅 WEEKLY · GAME UPDATE",
+        sourceName: "Arcadia Patch Tracker",
+        sourceUrl: "https://store.steampowered.com/news/",
+        img: "assets/images/item-dlc-erdtree.jpg",
+        fallback: "assets/images/news-expansion.svg",
+        author: "Arcadia Live Ops Desk",
+        snippet: "This week's update digest covers SteamOS display calibration, seasonal RPG balance patches, and new endgame dungeon tuning.",
+        content: `
+          <p>From handheld OS kernel upgrades to sweeping fighting game frame-data adjustments, this week delivered major quality-of-life improvements across PC and console.</p>
+          <p>Check your library auto-updates for driver and shader-cache optimizations before queuing into ranked play.</p>
+        `,
+        reactions: { hype: 1610, fire: 1290, gg: 1970, pixel: 830 }
+      },
+      {
+        title: "Weekly Esports Recap: Global Championship Brackets, Rosters & Meta Shifts",
+        category: "release",
+        badge: "📅 WEEKLY · ESPORTS",
+        sourceName: "Insider Gaming",
+        sourceUrl: "https://insider-gaming.com/blg-t1-faker-worlds-2026/",
+        img: "assets/images/realnews-t1worlds.jpg",
+        imgPos: "center 12%",
+        fallback: "assets/images/news-t1-worlds.svg",
+        author: "Arcadia Esports Desk",
+        snippet: "A weekly breakdown of international knockout upsets, regional power rankings, and pro team roster moves across League of Legends, CS2, and Valorant.",
+        content: `
+          <p>This week's competitive spotlight examines how aggressive early-game drafting and fearless mid-series adaptations decided international semifinal brackets.</p>
+          <p>Regional seeds heading into the next split are already locking in bootcamps and coaching changes.</p>
+        `,
+        reactions: { hype: 2780, fire: 2340, gg: 3190, pixel: 1090 }
+      }
+    ];
+
+    function getCycleIndices(now = new Date()) {
+      // Anchor on Monday, Jan 5, 2026 00:00 local time so weekly rotates cleanly every Monday
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const anchorMonday = new Date(2026, 0, 5).getTime();
+      const dayIndex = Math.floor((todayMidnight - anchorMonday) / 86400000);
+      const weekIndex = Math.floor(dayIndex / 7);
+      return { dayIndex, weekIndex };
+    }
+
     function getTodaysDailyDispatch() {
-      const now = new Date();
-      const startOfYear = new Date(now.getFullYear(), 0, 0);
-      const diff = now - startOfYear;
-      const oneDay = 1000 * 60 * 60 * 24;
-      const dayOfYear = Math.floor(diff / oneDay);
-      const poolIndex = Math.abs(dayOfYear) % dailyDispatchesPool.length;
+      const { dayIndex } = getCycleIndices();
+      const poolIndex = ((dayIndex % dailyDispatchesPool.length) + dailyDispatchesPool.length) % dailyDispatchesPool.length;
       return {
         ...dailyDispatchesPool[poolIndex],
-        id: 70000 + dayOfYear,
+        id: 70000 + dayIndex,
         minutesAgo: 15,
         readTime: "3 min read"
       };
     }
 
-    let newsArticles = [getTodaysDailyDispatch(), ...defaultNews];
+    function getWeeklyDispatch() {
+      const { weekIndex } = getCycleIndices();
+      const poolIndex = ((weekIndex % weeklyDispatchesPool.length) + weeklyDispatchesPool.length) % weeklyDispatchesPool.length;
+      return {
+        ...weeklyDispatchesPool[poolIndex],
+        id: 80000 + weekIndex,
+        minutesAgo: 180,
+        readTime: "4 min read"
+      };
+    }
+
+    let newsArticles = [getTodaysDailyDispatch(), getWeeklyDispatch(), ...defaultNews];
     try {
       const savedCommunity = localStorage.getItem('arcadia_community_news');
       if (savedCommunity) {
         const communityList = JSON.parse(savedCommunity);
-        newsArticles = [...communityList, getTodaysDailyDispatch(), ...defaultNews];
+        newsArticles = [...communityList, getTodaysDailyDispatch(), getWeeklyDispatch(), ...defaultNews];
       }
     } catch(e) {}
 
-    // 24-Hour Cycle Countdown & Midnight Rollover
+    // 24-Hour Daily & Weekly Cycle Countdown + Auto Rollover
     function updateDailyCycle() {
       const now = new Date();
+      const dailyItem = getTodaysDailyDispatch();
+      const weeklyItem = getWeeklyDispatch();
+
       const dateOpts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
       const dateEl = document.getElementById('dailyCycleDate');
       if (dateEl) {
-        dateEl.textContent = `Today · ${now.toLocaleDateString(undefined, dateOpts)}`;
+        const catLabel = NEWS_CATEGORY_LABELS[dailyItem.category] || 'Featured';
+        dateEl.textContent = `Today · ${now.toLocaleDateString(undefined, dateOpts)} · ${catLabel}`;
+      }
+      const weeklyLabelEl = document.getElementById('weeklyCycleLabel');
+      if (weeklyLabelEl) {
+        const wCat = (NEWS_CATEGORY_LABELS[weeklyItem.category] || 'Spotlight').split('&')[0].trim().toUpperCase();
+        weeklyLabelEl.textContent = `📅 WEEKLY · ${wCat}`;
       }
 
       const nextMidnight = new Date(now);
@@ -4104,17 +4285,38 @@
         cdEl.textContent = `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
       }
 
-      // Check if day changed (midnight rollover)
-      const currentDayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
-      if (window.lastDailyDayKey && window.lastDailyDayKey !== currentDayKey) {
-        window.lastDailyDayKey = currentDayKey;
-        const newDaily = getTodaysDailyDispatch();
-        newsArticles = newsArticles.filter(a => a.id !== newDaily.id);
-        newsArticles.unshift(newDaily);
-        renderNews();
-        showToast("✨ 24-Hour Daily News Updated for Today!");
+      // Countdown to next Monday 00:00 local time
+      const daysUntilMonday = ((8 - now.getDay()) % 7) || 7;
+      const nextMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilMonday);
+      const wDiffMs = Math.max(0, nextMonday - now);
+      const wDays = Math.floor(wDiffMs / 86400000);
+      const wHours = Math.floor((wDiffMs % 86400000) / 3600000);
+      const wCdEl = document.getElementById('weeklyCountdown');
+      if (wCdEl) {
+        wCdEl.textContent = `${wDays}d ${String(wHours).padStart(2, '0')}h`;
       }
-      window.lastDailyDayKey = currentDayKey;
+
+      // Auto-rotate on day change (midnight) and week change (Monday 00:00)
+      const { dayIndex, weekIndex } = getCycleIndices(now);
+      let changed = false;
+      if (window.lastDailyDayKey !== undefined && window.lastDailyDayKey !== dayIndex) {
+        newsArticles = newsArticles.filter(a => a.id < 70000 || a.id >= 80000);
+        newsArticles.unshift(dailyItem);
+        changed = true;
+        showToast(`✨ 24H News Updated: ${NEWS_CATEGORY_LABELS[dailyItem.category] || 'New Drop'}!`);
+      }
+      if (window.lastWeeklyKey !== undefined && window.lastWeeklyKey !== weekIndex) {
+        newsArticles = newsArticles.filter(a => a.id < 80000 || a.id >= 90000);
+        const insertAt = newsArticles.findIndex(a => a.id >= 70000 && a.id < 80000);
+        if (insertAt >= 0) newsArticles.splice(insertAt + 1, 0, weeklyItem);
+        else newsArticles.unshift(weeklyItem);
+        changed = true;
+        showToast(`📅 Weekly Spotlight Updated: ${NEWS_CATEGORY_LABELS[weeklyItem.category] || 'Featured'}!`);
+      }
+      if (changed) renderNews();
+
+      window.lastDailyDayKey = dayIndex;
+      window.lastWeeklyKey = weekIndex;
     }
     updateDailyCycle();
     setInterval(updateDailyCycle, 1000);
