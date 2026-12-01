@@ -297,7 +297,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--plum-dee
             <textarea class="form-textarea" id="message" placeholder="Tell us what's on your mind..."></textarea>
             <div class="form-err" id="messageErr">Please write your message</div>
           </div>
+          <input type="text" id="website" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit" class="submit-btn">SEND MESSAGE ▸</button>
+          <div class="form-err" id="sendErr" role="alert"></div>
           <div class="success-msg" id="successMsg">✓ Message sent! We'll get back to you within 24 hours.</div>
         </form>
       </div>
@@ -397,6 +399,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:var(--plum-dee
   </div>
 </footer>
 
+<script src="admin/js/config.js"></script>
+<script src="js/forms.js"></script>
 <script>
 function toggleFaq(el){
   el.classList.toggle('open');
@@ -414,9 +418,23 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
   if(!subject){document.getElementById('subjectErr').classList.add('show');valid=false;}
   if(!message){document.getElementById('messageErr').classList.add('show');valid=false;}
   if(!valid)return;
-  document.getElementById('successMsg').classList.add('show');
-  this.reset();
-  setTimeout(()=>document.getElementById('successMsg').classList.remove('show'),4000);
+  const form=this, btn=form.querySelector('.submit-btn'), sendErr=document.getElementById('sendErr');
+  const done=()=>{
+    document.getElementById('successMsg').classList.add('show');
+    form.reset();
+    setTimeout(()=>document.getElementById('successMsg').classList.remove('show'),4000);
+  };
+  sendErr.classList.remove('show');
+  // Not connected to a database: keep the original demo behaviour
+  if(!(window.ArcadiaForms && ArcadiaForms.enabled())){ done(); return; }
+  const label=btn.textContent; btn.disabled=true; btn.textContent='SENDING...';
+  ArcadiaForms.submitContact({
+    name:(document.getElementById('firstName').value+' '+document.getElementById('lastName').value).trim(),
+    email:email, subject:subject, message:message, honeypot:document.getElementById('website').value
+  }).then(done).catch(err=>{
+    sendErr.textContent=err.friendly||'Sorry, we could not send that right now. Please try again.';
+    sendErr.classList.add('show');
+  }).finally(()=>{ btn.disabled=false; btn.textContent=label; });
 });
 
 // ---------- Mobile nav drawer logic ----------

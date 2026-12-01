@@ -57,9 +57,21 @@ The admin panel lives in `public/admin` (`/admin/` on the live site). It has two
 - The page is protected by sign-in, auto sign-out after 30 minutes idle, a 30-second lock after 5 wrong passwords, a strict Content-Security-Policy, and all database text is shown as plain text (no HTML injection). CSV exports guard against spreadsheet formula injection.
 - Turn on two-factor sign-in for your Supabase account itself.
 
-## Important: what is and is not connected
+## How the public store connects to the database
 
-The admin panel edits the **database**. Your public Arcadia pages (`public/index.html`) still show the products and news written inside the file, so changes you make in the panel do **not** appear on the storefront yet. To make the storefront read from the database (read-only, using the same public key), the product and news lists in `index.html` need to be changed to load from Supabase.
+The storefront (`public/index.html`) loads its products and news from the same database through `public/js/storefront-data.js`, using the same public key from `config.js`. It only reads data. What visitors see:
+
+- Products with status **active** and articles with status **published**. Drafts stay hidden.
+- Products with stock 0 show a disabled **Sold out** button.
+- Price, title, picture and description changes in the admin panel appear after a page reload.
+- A visitor's saved cart is refreshed to the latest prices, and items that were deleted, drafted or sold out are removed from it.
+- If the database cannot be reached (for example a free Supabase project that was paused), the built-in products and news inside `index.html` are shown, so the site never looks broken.
+
+Notes:
+- The five product categories and four news categories map to the existing filter buttons by name. A new category you create is still shown under **All**, but has no filter button of its own.
+- Extra details such as tags, card colours and figure specs come from the built-in data for the original products. New products get sensible defaults.
+- **Contact form and newsletter:** messages sent from `contact.html` and signups from the home page are saved into the database and appear in the admin panel under **Messages** and **Subscribers**. Visitors can only add rows; the public key cannot read, edit or delete them, and the database limits the size of each field. A hidden honeypot field and a short cooldown per browser (30 seconds for messages, 8 for the newsletter) slow down spam. If you ever get heavy spam, add Cloudflare Turnstile to the forms.
+- An email that is already subscribed is treated as success ("already on the list"), and nothing is duplicated.
 
 ## Troubleshooting
 

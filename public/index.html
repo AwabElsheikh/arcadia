@@ -557,6 +557,11 @@
       transform: translate(-3px, -3px);
     }
 
+    .add-btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
     .add-btn.added {
       background: var(--cream);
     }
@@ -2625,6 +2630,7 @@
         <p>One email a week. New releases, dev interviews, nothing else.</p>
         <form class="news-form" id="newsForm">
           <input type="email" id="newsEmail" placeholder="you@example.com">
+          <input type="text" id="newsWebsite" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit" class="btn btn-primary">Subscribe</button>
           <span class="err" id="newsErr"></span>
         </form>
@@ -3336,7 +3342,7 @@
           <div class="meta"><span>${g.brand || g.developer || 'Armory'}</span><span style="color:var(--amber);">★ ${g.rating}</span></div>
           <div class="card-footer">
             <span>${g.old ? `<span class="price old">${formatIDR(g.old)}</span>` : ''}<span class="price">${formatIDR(g.price)}</span></span>
-            <button class="add-btn" data-id="${g.id}" onclick="event.stopPropagation(); addToCart(${g.id}, this)">Add</button>
+            <button class="add-btn" data-id="${g.id}" ${g.stock === 0 ? 'disabled' : ''} onclick="event.stopPropagation(); addToCart(${g.id}, this)">${g.stock === 0 ? 'Sold out' : 'Add'}</button>
           </div>
         </div>
       </div>
@@ -3405,6 +3411,7 @@
 
       const game = games.find(g => g.id === id);
       if (!game) return;
+      if (game.stock === 0) { showToast(`${game.title} is sold out`); return; }
       const existing = cart.find(c => c.id === id);
       if (existing) existing.qty++;
       else cart.push({ ...game, qty: 1 });
@@ -4631,8 +4638,21 @@
         return;
       }
       err.textContent = '';
-      showToast('Subscribed — welcome to Arcadia');
-      input.value = '';
+      // Not connected to a database: keep the original demo behaviour
+      if (!(window.ArcadiaForms && ArcadiaForms.enabled())) {
+        showToast('Subscribed — welcome to Arcadia');
+        input.value = '';
+        return;
+      }
+      const btn = e.target.querySelector('button');
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Subscribing...';
+      ArcadiaForms.subscribe(v, document.getElementById('newsWebsite').value).then(r => {
+        showToast(r.duplicate ? "You're already on the list — welcome back" : 'Subscribed — welcome to Arcadia');
+        input.value = '';
+      }).catch(er => {
+        err.textContent = er.friendly || 'Could not subscribe right now. Please try again.';
+      }).finally(() => { btn.disabled = false; btn.textContent = label; });
     });
 
     // ---------- Mobile nav drawer ----------
@@ -4753,6 +4773,10 @@
     });
   </script>
 
+  <!-- Live data: products and news come from your Supabase database (falls back to the built-in lists) -->
+  <script src="admin/js/config.js"></script>
+  <script src="js/storefront-data.js"></script>
+  <script src="js/forms.js"></script>
 </body>
 
 </html>

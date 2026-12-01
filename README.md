@@ -48,9 +48,10 @@ There is no build step and no framework to install. The site is plain HTML, CSS 
 
 ### Storefront
 - Product catalog with categories (gear, DLCs, skins, collector figures), search, sorting and detail pop-ups
+- **Live data:** products and news load from the Supabase database, so changes made in the admin panel appear on the site automatically. Draft items stay hidden, items with zero stock show "Sold out", saved carts refresh to the latest prices, and if the database is unreachable the built-in content is shown instead
 - Shopping cart and demo checkout, with the cart saved in the browser
 - Daily news section with category filters, reactions and a community dispatch form
-- Newsletter signup, contact form, location page and devlog pages
+- Newsletter signup and contact form that save into the database (they appear in the admin panel's Subscribers and Messages inboxes), plus location and devlog pages
 - Responsive layout that works on phones
 
 ### Admin panel (`/admin/`)
@@ -81,6 +82,8 @@ arcadia/
 │   ├── index.html           # Store and news
 │   ├── about.html, contact.html, location.html, ...
 │   ├── assets/images/       # Product and article images
+│   ├── js/storefront-data.js # Loads products and news from Supabase (read-only)
+│   ├── js/forms.js          # Saves contact messages and newsletter signups to Supabase
 │   ├── admin/               # Admin panel
 │   │   ├── index.html, login.html
 │   │   ├── css/admin.css
@@ -117,7 +120,7 @@ Password: arcadia123
    ```sql
    update public.users set role = 'admin' where email = 'you@example.com';
    ```
-4. Put your project URL and **anon** key in `public/admin/js/config.js`.
+4. Put your project URL and **anon** key in `public/admin/js/config.js`. The public storefront reads the same file, so this one change connects both the admin panel and the store.
 
 Full instructions with every screen are in [`docs/ADMIN_SETUP.md`](docs/ADMIN_SETUP.md).
 
@@ -132,6 +135,7 @@ Full instructions with every screen are in [`docs/ADMIN_SETUP.md`](docs/ADMIN_SE
 - Data is protected by **Row Level Security in the database**, not by hiding buttons. Only accounts with `role = 'admin'` can write data, even if someone calls the API directly with the public key.
 - Visitors see only active products and published articles. They can send contact messages and subscribe, but cannot read them.
 - Customers can read only their own orders and profile. Nobody can edit or delete activity-log entries.
+- The public contact form and newsletter can only **add** rows. The public key cannot read, edit or delete messages or subscribers, and the database enforces length limits. Forms also use a hidden honeypot field and a short per-browser cooldown against spam bots.
 - All database text is rendered as plain text, so stored content cannot inject scripts. The admin pages ship with a strict Content-Security-Policy.
 - The `anon` key in `config.js` is public by design. **Never** commit the Supabase `service_role` key or your database password.
 
@@ -139,7 +143,9 @@ The security rules were tested against a real PostgreSQL database, including att
 
 ## Current limitations and roadmap
 
-- [ ] The public storefront still reads its product and news lists from the page itself. Connecting it to the same Supabase database (read-only) is the next step.
+- [x] Public storefront reads products and news from the same Supabase database (read-only)
+- [x] Contact form and newsletter signup saving into the database (admin Messages and Subscribers inboxes)
+- [ ] Cloudflare Turnstile on the public forms for stronger spam protection
 - [ ] Checkout is a demo and takes no real payments.
 - [ ] Order detail view (line items) in the admin panel.
 - [ ] Image upload to Supabase Storage instead of pasting image paths.
