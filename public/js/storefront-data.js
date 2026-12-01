@@ -6,9 +6,13 @@
    - READ-ONLY: it only sends GET requests with the public (anon) key. The
      database security rules (RLS) make sure visitors only ever receive
      products with status "active" and articles with status "published".
+   - DAILY & WEEKLY ROTATION: automatically highlights one published DB article
+     as Today's 24H Daily Drop and one as This Week's Spotlight across
+     different categories, so all featured news stays editable in /admin/.
+   - NO MISMATCHED FALLBACK IMAGES: if an item or article has no image_url
+     in the database, it renders cleanly without forcing a generic photo.
    - SAFE FALLBACK: if Supabase is not configured, is unreachable or is paused,
      the built-in products and news inside index.html keep working as before.
-   - Uses the same settings file as the admin panel (admin/js/config.js).
    ========================================================================== */
 (function () {
   'use strict';
@@ -49,6 +53,9 @@
 
   var PRODUCT_KEYS = { 'Gaming Gear & Tools': 'gear', 'Game DLCs & Passes': 'dlc', 'In-Game Skins': 'skins', 'Collector Figures': 'figures' };
   var NEWS_KEYS = { 'Game Updates & Big Titles': 'update', 'Esports & Tournaments': 'release', 'Tech & Hardware': 'hardware', 'Industry & Studios': 'community' };
+  var DAILY_CAT_ORDER = ['hardware', 'update', 'release', 'community'];
+  var WEEKLY_CAT_ORDER = ['community', 'hardware', 'update', 'release'];
+  var SHORT_CAT = { hardware: 'HARDWARE', update: 'GAME UPDATE', release: 'ESPORTS', community: 'INDUSTRY' };
   function slug(s) { return String(s || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other'; }
 
   /* ---------- show a soft "loading" state instead of flashing old content ---------- */
@@ -87,8 +94,9 @@
           rating: Number(r.rating) || 0,
           brand: clean(brand),
           developer: clean(brandName || b.developer || ''),
-          img: img || b.img || 'assets/images/fallback-retro.svg',
-          fallback: b.fallback || 'assets/images/fallback-retro.svg',
+          img: img,
+          alts: (img && b.img === img) ? b.alts : [],
+          fallback: '',
           grad: b.grad || gradByKey[key] || fallbackGrad,
           desc: clean(r.description || b.desc || ''),
           tags: b.tags || [clean(catName), clean(brandName)].filter(Boolean),
@@ -120,11 +128,26 @@
     } catch (e) { /* cart is optional */ }
   }
 
+  function pickFromCategory(list, cat, indexSeed, excludeId) {
+    var pool = list.filter(function (a) { return a.category === cat && a.id !== excludeId; });
+    if (!pool.length) pool = list.filter(function (a) { return a.id !== excludeId; });
+    if (!pool.length) return null;
+    var i = ((indexSeed % pool.length) + pool.length) % pool.length;
+    return pool[i];
+  }
+
   /* ---------- news ---------- */
   function loadNews() {
     return get('news_articles?select=*,news_categories(name),news_sources(name,url)&status=eq.published&order=published_at.desc').then(function (rows) {
-      var oldIds = {}, byId = {};
-      defaultNews.forEach(function (n) { oldIds[n.id] = true; byId[n.id] = n; });
+      var oldBuiltIn = {};
+      defaultNews.forEach(function (n) { oldBuiltIn[n.id] = true; });
+      // Also drop static 70000+ / 80000+ fallback cards once live DB articles load, so every card is admin-editable
+      var communityOnly = newsArticles.filter(function (a) {
+        return !oldBuiltIn[a.id] && !(a.id >= 70000 && a.id < 90000);
+      });
+
+      var byId = {};
+      defaultNews.forEach(function (n) { byId[n.id] = n; });
 
       var mapped = rows.map(function (r) {
         var b = byId[r.id] || {};
@@ -136,12 +159,12 @@
           id: r.id,
           title: clean(r.title),
           category: NEWS_KEYS[catName] || 'update',
-          badge: b.badge || clean((catName || 'Dispatch').toUpperCase()),
+          badge: clean((catName || 'Dispatch').toUpperCase()),
           sourceName: clean(src.name || b.sourceName || ''),
           sourceUrl: safeLink(src.url) || safeLink(b.sourceUrl),
-          img: img || b.img || 'assets/images/fallback-retro.svg',
-          fallback: b.fallback || 'assets/images/news-steamos.svg',
-          author: b.author || 'Arcadia Newsroom',
+          img: img,
+          fallback: '',
+          author: clean(src.name || b.author || 'Arcadia Newsroom'),
           minutesAgo: minutes,
           readTime: r.read_time ? r.read_time + ' min read' : (b.readTime || '3 min read'),
           snippet: clean(r.snippet || ''),
@@ -150,16 +173,40 @@
         });
       });
 
+      // Tag one live DB article as Today's 24H Daily Drop & one as This Week's Spotlight across rotating categories
+      var idx = typeof getCycleIndices === 'function' ? getCycleIndices() : { dayIndex: 0, weekIndex: 0 };
+      var dCat = DAILY_CAT_ORDER[((idx.dayIndex % 4) + 4) % 4];
+      var wCat = WEEKLY_CAT_ORDER[((idx.weekIndex % 4) + 4) % 4];
+
+      var dailyPick = pickFromCategory(mapped, dCat, Math.floor(idx.dayIndex / 4), null);
+      var weeklyPick = pickFromCategory(mapped, wCat, Math.floor(idx.weekIndex / 4), dailyPick ? dailyPick.id : null);
+
+      var ordered = [];
+      if (dailyPick) {
+        dailyPick.badge = '⭐ 24H DROP · ' + (SHORT_CAT[dailyPick.category] || 'FEATURED');
+        dailyPick.isDailyDrop = true;
+        ordered.push(dailyPick);
+      }
+      if (weeklyPick) {
+        weeklyPick.badge = '📅 WEEKLY · ' + (SHORT_CAT[weeklyPick.category] || 'SPOTLIGHT');
+        weeklyPick.isWeeklySpotlight = true;
+        ordered.push(weeklyPick);
+      }
+      mapped.forEach(function (a) {
+        if ((!dailyPick || a.id !== dailyPick.id) && (!weeklyPick || a.id !== weeklyPick.id)) ordered.push(a);
+      });
+
       defaultNews.length = 0;
-      Array.prototype.push.apply(defaultNews, mapped);
-      // keep community posts and today's daily dispatch, replace only the old built-in articles
-      newsArticles = newsArticles.filter(function (a) { return !oldIds[a.id]; }).concat(defaultNews);
+      Array.prototype.push.apply(defaultNews, ordered);
+      newsArticles = communityOnly.concat(ordered);
+      if (typeof updateDailyCycle === 'function') updateDailyCycle(dailyPick, weeklyPick);
       renderNews();
       return mapped.length;
     });
   }
 
   /* ---------- run both, never break the page ---------- */
+  window.ArcadiaRefreshNews = loadNews;
   Promise.all([
     loadProducts().catch(function (e) { console.warn('[Arcadia] Could not load products from the database, showing built-in list.', e.message); }),
     loadNews().catch(function (e) { console.warn('[Arcadia] Could not load news from the database, showing built-in news.', e.message); })

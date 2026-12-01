@@ -3347,7 +3347,7 @@
       grid.innerHTML = list.map(g => `
       <div class="card" data-genre="${g.genre}" onclick="openGameModal(${g.id})">
         <div class="cover" style="background:${g.grad}">
-          <img src="${g.img}" alt="${g.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="${srcChain(g)}" onerror="imgFallback(this)">
+          ${g.img ? `<img src="${g.img}" alt="${g.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="${srcChain(g)}" onerror="imgFallback(this)">` : ''}
           <span class="tag">${(g.category || g.genre).toUpperCase()}</span>
           <span class="view-pill pixel">Quick View</span>
         </div>
@@ -3466,7 +3466,7 @@
         drawerItems.innerHTML = cart.map(c => `
         <div class="drawer-item">
           <div class="thumb" style="background:${c.grad}">
-            <img src="${c.img || c.fallback}" alt="${c.title}" style="width:100%; height:100%; object-fit:cover; border-radius:3px;" onerror="this.onerror=null; this.src='${c.fallback}';">
+            ${(c.img || c.fallback) ? `<img src="${c.img || c.fallback}" alt="${c.title}" style="width:100%; height:100%; object-fit:cover; border-radius:3px;" onerror="this.onerror=null; ${c.fallback ? `this.src='${c.fallback}'` : `this.style.display='none'`};">` : ''}
           </div>
           <div class="info">
             <h4>${c.title}</h4>
@@ -3533,7 +3533,7 @@
       const list = (el.dataset.srcs || '').split('|').filter(Boolean);
       const next = list.shift();
       el.dataset.srcs = list.join('|');
-      if (next) { el.src = next; } else { el.onerror = null; }
+      if (next) { el.src = next; } else { el.onerror = null; el.style.display = 'none'; }
     }
     function srcChain(item) {
       return (item.alts || []).concat([item.fallback]).join('|');
@@ -4048,18 +4048,18 @@
         reactions: { hype: 1950, fire: 1420, gg: 2310, pixel: 940 }
       },
       {
-        title: "Arcadia Pro Circuit: Leverless Optical Fightsticks Take Over Fighting Game Top 8s",
+        title: "Global Esports Arena Majors Draw Record Crowds Across Pro Circuits",
         category: "release",
         badge: "⭐ 24H DROP · ESPORTS",
         sourceName: "Arcadia Esports Desk",
-        sourceUrl: "https://www.evo.gg/",
-        img: "assets/images/item-controller-kitsune.jpg",
-        fallback: "assets/images/news-t1-worlds.svg",
+        sourceUrl: "https://www.dota2.com/international/",
+        img: "assets/images/realnews-esports-arena.jpg",
+        fallback: "",
         author: "Arcadia Competitive Desk",
-        snippet: "All-button optical fightsticks have rapidly become standard gear across Street Fighter 6 and Tekken 8 major brackets, cutting directional input travel time to sub-millisecond levels.",
+        snippet: "International championship LAN stages continue packing arenas worldwide as top MOBA, fighting game, and tactical shooter squads battle for multi-million-dollar prize pools.",
         content: `
-          <p>Across recent international fighting game majors, leverless all-button arcade controllers accounted for a record share of Top 8 finalist setups.</p>
-          <p>Players point to cleaner quarter-circle and instant dash inputs powered by low-profile optical switches and tournament-lock firmware switches.</p>
+          <p>Across recent international majors, arena LAN stages sold out weeks ahead of playoffs while co-streamed broadcasts pushed concurrent viewership to new seasonal highs.</p>
+          <p>Teams credit structured bootcamps and LAN-tested hardware setups for tighter series margins in elimination brackets.</p>
         `,
         reactions: { hype: 2140, fire: 1610, gg: 2490, pixel: 880 }
       },
@@ -4112,15 +4112,15 @@
         reactions: { hype: 2150, fire: 1680, gg: 2450, pixel: 1040 }
       },
       {
-        title: "Valorant & CS2 International LAN Viewership Peaks During Playoff Finals",
+        title: "Counter-Strike & Tactical FPS International Majors Peak in Arena Viewership",
         category: "release",
         badge: "⭐ 24H DROP · ESPORTS",
         sourceName: "Arcadia Esports Desk",
-        sourceUrl: "https://valorantesports.com/",
-        img: "assets/images/item-skin-valorant.jpg",
-        fallback: "assets/images/news-t1-worlds.svg",
+        sourceUrl: "https://www.counter-strike.net/",
+        img: "assets/images/realnews-cs-major.jpg",
+        fallback: "",
         author: "Arcadia Esports Desk",
-        snippet: "Tactical FPS championships continue to draw record arena crowds and co-streaming numbers across Seoul, Tokyo, and European LAN stages.",
+        snippet: "Tactical FPS championships continue drawing record arena crowds and co-streaming numbers across Seoul, Columbus, and European LAN stages.",
         content: `
           <p>Competitive tactical shooters dominated global esports viewership across international LAN playoffs, boosted by regional watch parties and custom in-game championship bundles.</p>
           <p>Team-branded skins and tournament prize-pool sharing continue to fund roster stability across tier-one leagues.</p>
@@ -4133,10 +4133,10 @@
         badge: "⭐ 24H DROP · INDUSTRY",
         sourceName: "Arcadia Editorial",
         sourceUrl: "https://arcadia-awab.pages.dev/about.html",
-        img: "assets/images/about-studio.svg",
-        fallback: "assets/images/news-showcase.svg",
+        img: "assets/images/realnews-studio-dev.jpg",
+        fallback: "",
         author: "Arcadia Studio Desk",
-        snippet: "From Sukabumi peripheral modders to compact five-person game studios, tight iteration cycles and DRM-free releases are outperforming bloated live-service budgets.",
+        snippet: "From boutique peripheral workshops to compact five-person game studios, tight iteration cycles and DRM-free releases are outperforming bloated live-service budgets.",
         content: `
           <p>Independent game developers and boutique peripheral workshops are proving that focused scope and transparent community roadmaps build lasting player trust.</p>
           <p>With direct digital distribution and open-source firmware tooling, smaller studios can ship polished releases without publisher lock-in.</p>
@@ -4255,10 +4255,12 @@
     } catch(e) {}
 
     // 24-Hour Daily & Weekly Cycle Countdown + Auto Rollover
-    function updateDailyCycle() {
+    function updateDailyCycle(dailyOverride, weeklyOverride) {
+      if (dailyOverride) window._liveDailyOverride = dailyOverride;
+      if (weeklyOverride) window._liveWeeklyOverride = weeklyOverride;
       const now = new Date();
-      const dailyItem = getTodaysDailyDispatch();
-      const weeklyItem = getWeeklyDispatch();
+      const dailyItem = window._liveDailyOverride || getTodaysDailyDispatch();
+      const weeklyItem = window._liveWeeklyOverride || getWeeklyDispatch();
 
       const dateOpts = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
       const dateEl = document.getElementById('dailyCycleDate');
@@ -4298,22 +4300,34 @@
 
       // Auto-rotate on day change (midnight) and week change (Monday 00:00)
       const { dayIndex, weekIndex } = getCycleIndices(now);
-      let changed = false;
-      if (window.lastDailyDayKey !== undefined && window.lastDailyDayKey !== dayIndex) {
-        newsArticles = newsArticles.filter(a => a.id < 70000 || a.id >= 80000);
-        newsArticles.unshift(dailyItem);
-        changed = true;
-        showToast(`✨ 24H News Updated: ${NEWS_CATEGORY_LABELS[dailyItem.category] || 'New Drop'}!`);
+      const dayChanged = window.lastDailyDayKey !== undefined && window.lastDailyDayKey !== dayIndex;
+      const weekChanged = window.lastWeeklyKey !== undefined && window.lastWeeklyKey !== weekIndex;
+      if (dayChanged || weekChanged) {
+        window.lastDailyDayKey = dayIndex;
+        window.lastWeeklyKey = weekIndex;
+        if (window._liveDailyOverride && typeof window.ArcadiaRefreshNews === 'function') {
+          window.ArcadiaRefreshNews().then(() => {
+            showToast(dayChanged ? '✨ 24H Daily News Updated!' : '📅 Weekly Spotlight Updated!');
+          }).catch(() => {});
+        } else {
+          let changed = false;
+          if (dayChanged) {
+            newsArticles = newsArticles.filter(a => a.id < 70000 || a.id >= 80000);
+            newsArticles.unshift(getTodaysDailyDispatch());
+            changed = true;
+            showToast(`✨ 24H News Updated: ${NEWS_CATEGORY_LABELS[getTodaysDailyDispatch().category] || 'New Drop'}!`);
+          }
+          if (weekChanged) {
+            newsArticles = newsArticles.filter(a => a.id < 80000 || a.id >= 90000);
+            const insertAt = newsArticles.findIndex(a => a.id >= 70000 && a.id < 80000);
+            if (insertAt >= 0) newsArticles.splice(insertAt + 1, 0, getWeeklyDispatch());
+            else newsArticles.unshift(getWeeklyDispatch());
+            changed = true;
+            showToast(`📅 Weekly Spotlight Updated: ${NEWS_CATEGORY_LABELS[getWeeklyDispatch().category] || 'Featured'}!`);
+          }
+          if (changed) renderNews();
+        }
       }
-      if (window.lastWeeklyKey !== undefined && window.lastWeeklyKey !== weekIndex) {
-        newsArticles = newsArticles.filter(a => a.id < 80000 || a.id >= 90000);
-        const insertAt = newsArticles.findIndex(a => a.id >= 70000 && a.id < 80000);
-        if (insertAt >= 0) newsArticles.splice(insertAt + 1, 0, weeklyItem);
-        else newsArticles.unshift(weeklyItem);
-        changed = true;
-        showToast(`📅 Weekly Spotlight Updated: ${NEWS_CATEGORY_LABELS[weeklyItem.category] || 'Featured'}!`);
-      }
-      if (changed) renderNews();
 
       window.lastDailyDayKey = dayIndex;
       window.lastWeeklyKey = weekIndex;
@@ -4348,7 +4362,7 @@
       newsGrid.innerHTML = filtered.map(a => `
         <div class="news-card" onclick="openArticleModal(${a.id})">
           <div class="news-thumb">
-            <img src="${a.img}" alt="${a.title}" style="object-position:${a.imgPos || 'center'}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${a.fallback || "assets/images/fallback-retro.svg"}';">
+            ${a.img ? `<img src="${a.img}" alt="${a.title}" style="object-position:${a.imgPos || 'center'}" loading="lazy" decoding="async" onerror="this.onerror=null; ${a.fallback ? `this.src='${a.fallback}'` : `this.style.display='none'`};">` : ''}
             <span class="news-badge">${a.badge || "DISPATCH"}</span>
             <span class="news-time-pill pixel">${formatRelativeTime(a.minutesAgo)}</span>
           </div>
@@ -4409,9 +4423,15 @@
 
       document.getElementById('modalArticleBadge').textContent = article.badge || "DISPATCH";
       const img = document.getElementById('modalArticleImg');
-      img.src = article.img;
-      img.style.objectPosition = article.imgPos || 'center';
-      img.onerror = () => { img.onerror = null; img.src = article.fallback || "assets/images/fallback-retro.svg"; };
+      if (article.img) {
+        img.style.display = 'block';
+        img.src = article.img;
+        img.style.objectPosition = article.imgPos || 'center';
+        img.onerror = () => { img.onerror = null; if (article.fallback) img.src = article.fallback; else img.style.display = 'none'; };
+      } else {
+        img.style.display = 'none';
+        img.removeAttribute('src');
+      }
       document.getElementById('modalArticleAuthor').textContent = article.author;
       document.getElementById('modalArticleDate').textContent = `${formatRelativeTime(article.minutesAgo)} · ${article.readTime || '3 min read'}`;
       document.getElementById('modalArticleTitle').textContent = article.title;
@@ -4541,11 +4561,17 @@
 
       document.getElementById('gameModalTitle').textContent = g.title;
       const img = document.getElementById('gameModalImg');
-      img.referrerPolicy = 'no-referrer';
-      img.dataset.srcs = srcChain(g);
-      img.onerror = () => imgFallback(img);
-      img.src = g.img;
-      img.style.objectFit = g.category === 'figures' ? 'contain' : 'cover';
+      if (g.img) {
+        img.style.display = 'block';
+        img.referrerPolicy = 'no-referrer';
+        img.dataset.srcs = srcChain(g);
+        img.onerror = () => imgFallback(img);
+        img.src = g.img;
+        img.style.objectFit = g.category === 'figures' ? 'contain' : 'cover';
+      } else {
+        img.style.display = 'none';
+        img.removeAttribute('src');
+      }
 
       document.getElementById('gameModalGenre').textContent = (g.category || g.genre).toUpperCase();
       document.getElementById('gameModalPrice').textContent = formatIDR(g.price);
